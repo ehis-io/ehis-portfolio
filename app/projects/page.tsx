@@ -1,22 +1,37 @@
-'use client';
-import React from 'react';
-import { motion, Variants } from 'framer-motion';
 import styles from './project.module.css';
 
-const projects = [
+type Project = {
+  title: string;
+  description?: string;
+  stack: string[];
+  imageUrl?: string;
+  link: string;
+  /** Logos are letterboxed instead of cropped */
+  logo?: boolean;
+};
+
+const projects: Project[] = [
   {
     title: 'Dutchman Bridge',
     description:
-      'A non-custodial conversion rail providing the fastest protocol for individuals and businesses to liquidate digital assets directly to local bank accounts with enterprise-grade security.',
-    stack: ['NodeJS', 'React', 'Web3', 'Blockchain'],
-    imageUrl: '/ehis-portfolio/projects/dutchman_bridge_logo_1780911736382.png',
-    link: 'https://dutchmannetwork.online',
+      'Settlement rails between stablecoins and fiat: an API for off-ramping USDT, USDC and cNGN to bank accounts in African markets, with verification, pricing, custody and a double-entry ledger built in.',
+    stack: ['Node.js', 'React', 'Web3', 'Blockchain'],
+    imageUrl: '/ehis-portfolio/projects/dutchman_bridge_site.jpg',
+    link: 'https://dutchmanbridge.com',
+  },
+  {
+    title: 'ZemFi',
+    imageUrl: '/ehis-portfolio/projects/zemfi_site.jpg',
+    description:
+      'Cross-border payments settled in USDT and USDC: pay bank accounts abroad, get paid by international clients, and hold a dollar-pegged balance in between.',
+    stack: ['Stablecoins', 'Payments'],
+    link: 'https://zemfi.ng',
   },
   {
     title: 'HerSync',
     description:
-      'AI-powered menstrual health app with a NestJS + Python backend. Features personalized cycle prediction, anomaly detection.',
-    stack: ['NodeJS', 'Python', 'PostgreSQL'],
+      'AI-powered menstrual health app with a NestJS and Python backend: personalized cycle prediction and anomaly detection.',
+    stack: ['Node.js', 'Python', 'PostgreSQL'],
     imageUrl:
       'https://res.cloudinary.com/podcast-file/image/upload/v1747433667/hersync_lb32te.jpg',
     link: 'https://hersync.app',
@@ -24,173 +39,177 @@ const projects = [
   {
     title: 'Wasset',
     description:
-      'Architected and built the backend for a real estate platform using NestJS, supporting real-time bidding and notifications.',
-    stack: ['NodeJS', 'PostgreSQL', 'HTML', 'CSS'],
+      'Designed and built the backend for a real estate platform in NestJS, with real-time bidding and notifications.',
+    stack: ['Node.js', 'PostgreSQL'],
     imageUrl:
       'https://res.cloudinary.com/podcast-file/image/upload/v1747434729/logo-new_ye2pth.webp',
+    logo: true,
     link: 'https://thewaseet.com',
-  },
-
-  {
-    title: 'Trade Assist',
-    description:
-      'A Flutter-based trading companion app with stop-loss, take-profit, and position size calculators. Includes performance analytics and a Go backend for sync and authentication.',
-    stack: ['Flutter', 'Go'],
-    imageUrl:
-      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=800',
-    link: '',
-  },
-
-  {
-    title: 'MomentsX',
-    description:
-      'Developed MomentsX, an AI-powered SaaS hosting and ticketing platform for managing special experiences and social events. Integrated AI features for personalized recommendations.',
-    stack: ['NodeJS', 'PostgreSQL', 'HTML', 'CSS'],
-    imageUrl: 'https://momentsxnately.com/wp-content/uploads/2025/02/MS1.png',
-    link: 'https://momentsxnately.com',
   },
   {
     title: 'Abaru Logistics',
     description:
-      'Built scalable APIs for order management handling 4,000+ shipments/month. Developed real-time shipment tracking with WebSockets and Redis, reducing ETA errors by 35%. Implemented secure authentication and integrated payment systems.',
-    stack: ['NodeJS', 'PostgreSQL', 'HTML', 'CSS'],
+      'Order management APIs handling 4,000+ shipments a month, plus real-time tracking over WebSockets and Redis that cut ETA errors by 35%.',
+    stack: ['Node.js', 'PostgreSQL', 'Redis', 'WebSockets'],
     imageUrl:
       'https://res.cloudinary.com/podcast-file/image/upload/v1747433153/abaru_logo_ixflzf.jpg',
     link: 'https://abaru.io',
   },
   {
+    title: 'Trade Assist',
+    description:
+      'A Flutter trading companion with stop-loss, take-profit and position-size calculators, performance analytics, and a Go backend for sync and auth.',
+    stack: ['Flutter', 'Go'],
+    imageUrl:
+      'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=800',
+    link: '',
+  },
+  {
+    title: 'MomentsX',
+    description:
+      'An AI-powered hosting and ticketing platform for special experiences and social events, with personalized recommendations.',
+    stack: ['Node.js', 'PostgreSQL'],
+    imageUrl: 'https://momentsxnately.com/wp-content/uploads/2025/02/MS1.png',
+    link: 'https://momentsxnately.com',
+  },
+  {
     title: 'Tafipal',
     description:
-      'Developed Tafipal, a ticketing platform for managing special experiences like tours and social events.',
-    stack: ['NodeJS', 'PostgreSQL', 'HTML', 'CSS'],
+      'A ticketing platform for booking experiences like tours and social events.',
+    stack: ['Node.js', 'PostgreSQL'],
     imageUrl:
       'https://res.cloudinary.com/tafi-cloud/image/upload/v1672161120/email-template/Tafipal_ALONE_rvgoi1.png',
+    logo: true,
     link: 'https://tafipal.com',
   },
   {
     title: 'Dutch Token Swap',
     description:
-      'Full-stack DeFi staking app for yield farming, borrowing, lending. Allows users to stake tokens, add approved tokens, track total value via Chainlink Price Feeds, and issue rewards.',
-    stack: ['Solidity', 'Python', 'React', 'Material UI'],
+      'Full-stack DeFi app for staking, yield farming, borrowing and lending, valuing positions with Chainlink price feeds and issuing rewards.',
+    stack: ['Solidity', 'Python', 'React'],
     imageUrl:
       'https://res.cloudinary.com/podcast-file/image/upload/v1747432797/web-image_bl8bk2.png',
     link: 'https://github.com/ehis-io/dutch_token_farm',
   },
-
-
   {
-    title: 'Mg30 Screen Simulator',
-    description: 'Mg30 screen compatible with v5',
+    title: 'web3.py',
+    description:
+      'Contributions to the Python interface for interacting with Ethereum and its ecosystem.',
+    stack: ['Python'],
+    imageUrl: '/ehis-portfolio/projects/web3_python_graphic_1780909783606.png',
+    link: 'https://github.com/ehis-io/web3.py',
+  },
+  {
+    title: 'MG30 Screen Simulator',
+    description: 'A screen simulator for the MG30 guitar processor, compatible with firmware v5.',
     stack: ['JavaScript'],
     imageUrl: '/ehis-portfolio/projects/mg30_pedal_logo_1780924700585.png',
     link: 'https://github.com/ehis-io/native-app',
   },
   {
-    title: 'web3.py',
-    description: 'A python interface for interacting with the Ethereum blockchain and ecosystem.',
-    stack: ['Python'],
-    imageUrl: '/ehis-portfolio/projects/web3_python_graphic_1780909783606.png',
-    link: 'https://github.com/ehis-io/web3.py',
-  },
-
-  {
     title: 'streaming-mobile',
-    description: 'Mobile interface for streaming application.',
-    stack: ['HTML'],
+    description: 'Mobile interface for a streaming application.',
+    stack: ['HTML', 'CSS'],
     imageUrl: '/ehis-portfolio/projects/streaming_mobile_ui_1780909813802.png',
     link: 'https://github.com/ehis-io/streaming-mobile',
   },
+  // TODO: add description, stack, image and link
+  {
+    title: 'Smart Will',
+    imageUrl: '/ehis-portfolio/projects/smart_will_cover.svg',
+    stack: [],
+    link: '',
+  },
+  {
+    title: 'V Monie',
+    imageUrl: '/ehis-portfolio/projects/v_monie_cover.svg',
+    stack: [],
+    link: 'https://vmonieweb.ng',
+  },
 ];
 
-export default function ProjectsSection() {
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
+const linkLabel = (link: string) =>
+  link.includes('github.com') ? 'View source' : 'Visit site';
 
-  const cardVariants: Variants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: 'spring',
-        stiffness: 50,
-        damping: 15,
-      },
-    },
-  };
-
+export default function ProjectsPage() {
   return (
-    <section className={styles.section} id="projects">
-      <div className={styles.mainContainer}>
-        <motion.h2
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className={styles.title}
-        >
-          Featured Projects
-        </motion.h2>
+    <div className="page">
+      <header className={styles.header}>
+        <h1 className="page-title">Projects</h1>
+        <p className="page-lead">
+          Things I&rsquo;ve built or helped build, from payment rails and
+          logistics APIs to health and trading apps.
+        </p>
+      </header>
 
-        <motion.div
-          className={styles.grid}
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {projects.map((project, index) => (
-            <motion.a
-              key={index}
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.cardLink}
-              aria-label={`Visit ${project.title} project`}
-              variants={cardVariants}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <article className={styles.card}>
-                <img
-                  src={project.imageUrl}
-                  alt={`${project.title} screenshot`}
-                  className={styles.image}
-                  loading="lazy"
-                />
-                <h3 className={styles.titleCard}>{project.title}</h3>
-                <p className={styles.description}>{project.description}</p>
+      <ul className={styles.grid}>
+        {projects.map((p, i) => (
+          <li
+            key={p.title}
+            className={`${styles.card} ${i === 0 ? styles.featured : ''}`}
+          >
+            <div className={`${styles.media} ${p.logo ? styles.logo : ''}`}>
+              {p.imageUrl ? (
+                <img src={p.imageUrl} alt="" loading={i < 3 ? 'eager' : 'lazy'} />
+              ) : (
+                <span className={styles.placeholder} aria-hidden="true">
+                  {p.title
+                    .split(/\s+/)
+                    .map((w) => w[0])
+                    .join('')
+                    .slice(0, 2)}
+                </span>
+              )}
+            </div>
 
-                <div className={styles.techStack}>
-                  {project.stack.map((tech, i) => (
-                    <span key={i} className={styles.techItem}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <button className={styles.viewButton}>View Project</button>
-              </article>
-            </motion.a>
-          ))}
-        </motion.div>
+            <div className={styles.body}>
+              <h2 className={styles.title}>
+                {p.link ? (
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.stretched}
+                  >
+                    {p.title}
+                  </a>
+                ) : (
+                  p.title
+                )}
+              </h2>
+              {p.description && (
+                <p className={styles.description}>{p.description}</p>
+              )}
 
-        <motion.div
-          className={styles.more}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
+              <div className={styles.meta}>
+                <p className={styles.stack}>
+                  {p.stack.length > 0 && (
+                    <>
+                      <span className="sr-only">Built with </span>
+                      {p.stack.join(', ')}
+                    </>
+                  )}
+                </p>
+                <span className={p.link ? styles.cta : styles.private}>
+                  {p.link ? linkLabel(p.link) : 'Private project'}
+                </span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className={styles.more}>
+        <p>More experiments and open-source work live on GitHub.</p>
+        <a
+          href="https://github.com/ehis-io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-ghost"
         >
-          <a href="#" className={styles.secondaryBtn}>
-            View More →
-          </a>
-        </motion.div>
+          See all repositories
+        </a>
       </div>
-    </section>
+    </div>
   );
 }

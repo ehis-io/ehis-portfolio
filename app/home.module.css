@@ -1,102 +1,104 @@
-.mainContainer {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-}
-
-.sectionOne {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-  position: relative;
-}
-
-/* Stars Background (kept but improved opacity) */
-.stars {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 60% 80%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
-    radial-gradient(1px 1px at 90% 10%, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
-  background-size: 50% 50%;
-  opacity: 0.6;
-}
-
-.container {
-  z-index: 1;
-  max-width: 1200px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 4rem;
-}
-
-/* Hero Text Area */
-.textArea {
-  text-align: center;
-  max-width: 800px;
-  display: flex;
-  flex-direction: column;
   align-items: center;
+  min-height: calc(100vh - var(--nav-h) - 10rem);
 }
 
-.headingOne {
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  /* Reduced max size */
+.copy {
+  animation: rise 0.6s var(--ease) both;
+}
+
+.hello {
+  font-family: var(--font-pen);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--signal);
+  margin-bottom: 0.25rem;
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+.name {
+  font-size: clamp(4rem, 10vw, 7.75rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -1px;
-  background: linear-gradient(135deg, var(--text-color) 0%, var(--text-muted) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 1rem;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  margin-bottom: 2rem;
 }
 
-.headingTwo {
-  font-size: clamp(1.2rem, 2.5vw, 2rem);
-  /* Reduced max size */
-  color: var(--accent-color);
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+.role {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  max-width: 34ch;
+  margin-bottom: 0.75rem;
 }
 
-.headingThree {
-  font-size: 1.1rem;
-  /* Slightly smaller */
-  color: var(--text-color);
-  font-family: var(--font-inter);
-  font-weight: 400;
+.tagline {
+  color: var(--muted);
+  max-width: 46ch;
+  margin-bottom: 2rem;
+}
+
+.tagline a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.tagline a:hover {
+  color: var(--signal);
+}
+
+/* Typing line: a single shell prompt */
+.terminal {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 3.2em;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--wire);
+  line-height: 1.6;
   margin-bottom: 1.5rem;
 }
 
-.subtagline {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
-}
-
-.description {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 1rem;
-  color: var(--secondary-color);
-  min-height: 2rem;
-  margin-bottom: 2.5rem;
+.prompt {
+  color: var(--signal);
 }
 
 .cursor {
-  display: inline-block;
-  width: 8px;
-  background-color: var(--secondary-color);
+  width: 0.55em;
+  height: 1.1em;
+  margin-top: 0.25em;
+  background: var(--signal);
   animation: blink 1s step-end infinite;
+  flex-shrink: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.socials {
+  margin-left: -0.6rem;
+}
+
+.diagram {
+  min-width: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 @keyframes blink {
@@ -105,147 +107,25 @@
   }
 }
 
-/* Buttons Group */
-.buttonGroup {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 1rem;
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    min-height: 0;
+  }
+
+  .diagram {
+    max-width: 520px;
+  }
 }
 
-.projectsButton {
-  padding: 1rem 2.5rem;
-  background: rgba(59, 130, 246, 0.1);
-  /* Glassy Blue */
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 50px;
-  color: var(--accent-color);
-  font-weight: 600;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.projectsButton:hover {
-  background: rgba(59, 130, 246, 0.2);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
-}
-
-.resumeButton {
-  padding: 1rem 2.5rem;
-  background: transparent;
-  border: 1px solid var(--text-muted);
-  border-radius: 50px;
-  color: var(--text-color);
-  font-size: 1rem;
-  transition: all 0.3s ease;
-}
-
-.resumeButton:hover {
-  border-color: var(--text-color);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* Stats Section */
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  width: 100%;
-  flex-wrap: wrap;
-}
-
-.statItem {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 1.5rem 2rem;
-  /* Reduced padding */
-  border-radius: 20px;
-  min-width: 180px;
-  /* Reduced min width */
-  text-align: center;
-  transition: transform 0.3s ease;
-}
-
-.statItem:hover {
-  transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.statNumber {
-  font-size: 2.5rem;
-  /* Reduced from 3rem */
-  font-weight: 800;
-  color: var(--accent-color);
-  margin-bottom: 0.5rem;
-  font-family: var(--font-michroma);
-  text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-  /* Glow */
-}
-
-.statLabel {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-  .sectionOne {
-    padding: 1rem;
+@media (max-width: 560px) {
+  .terminal {
+    font-size: 0.8rem;
   }
 
-  .headingOne {
-    font-size: 2rem;
+  .actions > * {
+    flex: 1;
   }
 
-  .headingTwo {
-    font-size: 1.2rem;
-  }
-
-  .headingThree {
-    font-size: 1rem;
-  }
-
-  .description {
-    font-size: 0.9rem;
-  }
-
-  .container {
-    gap: 2.5rem;
-  }
-
-  .stats {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-    width: 100%;
-    padding: 0 1rem;
-  }
-
-  .statItem {
-    width: 100%;
-    min-width: unset;
-  }
-
-  .statNumber {
-    font-size: 2rem;
-  }
-
-  .buttonGroup {
-    flex-direction: column;
-    width: 100%;
-    padding: 0 1rem;
-  }
-
-  .projectsButton,
-  .resumeButton {
-    width: 100%;
-    padding: 0.9rem;
-    font-size: 0.95rem;
-  }
 }
