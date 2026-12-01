@@ -1,97 +1,90 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { FaWhatsapp, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
-import styles from "./contact.module.css";
+import { useState } from 'react';
+import { FaWhatsapp, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
+import styles from './contact.module.css';
+import SocialLinks from '../components/SocialLinks';
 
-export default function ContactUs() {
+const EMAIL = 'meelisfidelis@gmail.com';
+
+export default function ContactPage() {
   const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Obfuscated phone number
-  const phoneNumber = `+234${"706"}${"046"}${"4123"}`;
+  // Assembled at runtime to keep the number out of simple scrapers.
+  const phoneNumber = `+234${'706'}${'046'}${'4123'}`;
 
-  const handleCopy = async () => {
-    if (!revealed) return;
-
+  const handlePhone = async () => {
+    if (!revealed) {
+      setRevealed(true);
+      return;
+    }
     try {
       await navigator.clipboard.writeText(phoneNumber);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy:", err);
+      console.error('Failed to copy:', err);
     }
   };
 
-  useEffect(() => {
-    const elements = document.querySelectorAll(".fade-in");
-
-    elements.forEach((el) => el.classList.add("visible"));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          } else {
-            entry.target.classList.remove("visible");
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div className={styles.mainContainer}>
-      <div className={styles.stars}></div>
-
-      <div className={styles.container}>
-        <div className={`fade-in ${styles.serviceCard}`}>
-          <div className={styles.header}>
-            <h1 className={styles.title}>Contact Me</h1>
-            <p className={styles.subtitle}>
-              Let’s get in touch! You can reach me via any of the methods
-              below—I’d be happy to chat.
-            </p>
+    <div className="page">
+      <div className={styles.layout}>
+        <header>
+          <h1 className="page-title">Get in touch</h1>
+          <p className="page-lead">
+            Have a system that needs building, or one that needs fixing? Reach
+            me any of these ways and I&rsquo;ll get back to you.
+          </p>
+          <div className={styles.socials}>
+            <SocialLinks />
           </div>
+        </header>
 
-          <div className={styles.links}>
-            {/* WhatsApp */}
+        <ul className={styles.channels}>
+          <li>
             <a
               href="https://wa.me/2347060464123"
               target="_blank"
               rel="noopener noreferrer"
-              className={`${styles.link} ${styles.whatsapp}`}
+              className={styles.channel}
             >
-              <FaWhatsapp className="text-2xl" />
-              <span>Chat</span>
+              <FaWhatsapp className={styles.icon} aria-hidden="true" />
+              <span className={styles.label}>
+                WhatsApp
+                <span className={styles.value}>Fastest way to reach me</span>
+              </span>
+              <span className={styles.action}>Start a chat</span>
             </a>
+          </li>
 
-            {/* Email */}
-            <a
-              href="mailto:meelisfidelis@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.link} ${styles.email}`}
-            >
-              <FaEnvelope className="text-2xl" />
-              <span>Email</span>
+          <li>
+            <a href={`mailto:${EMAIL}`} className={styles.channel}>
+              <FaEnvelope className={styles.icon} aria-hidden="true" />
+              <span className={styles.label}>
+                Email
+                <span className={styles.value}>{EMAIL}</span>
+              </span>
+              <span className={styles.action}>Write an email</span>
             </a>
+          </li>
 
-            {/* Reveal + Copy Phone Number */}
-            <button
-              className={`${styles.link} ${styles.phone}`}
-              onClick={revealed ? handleCopy : () => setRevealed(true)}
-            >
-              <FaPhoneAlt className="text-2xl text-yellow-500" />
-              <span>{revealed ? (copied ? "Copied!" : phoneNumber) : ""}</span>
+          <li>
+            <button type="button" className={styles.channel} onClick={handlePhone}>
+              <FaPhoneAlt className={styles.icon} aria-hidden="true" />
+              <span className={styles.label}>
+                Phone
+                <span className={styles.value}>
+                  {revealed ? phoneNumber : 'Hidden to reduce spam'}
+                </span>
+              </span>
+              <span className={styles.action} aria-live="polite">
+                {!revealed ? 'Show number' : copied ? 'Copied' : 'Copy number'}
+              </span>
             </button>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </div>
   );

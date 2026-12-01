@@ -1,5 +1,5 @@
 'use client';
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 type Theme = 'dark' | 'light';
 
@@ -13,21 +13,26 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const getInitialTheme = (): Theme => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'dark' || saved === 'light') return saved;
+  const [theme, setThemeState] = useState<Theme>('dark');
+
+  // The inline script in layout.tsx has already applied the class; read it back.
+  useEffect(() => {
+    setThemeState(
+      document.documentElement.classList.contains('light') ? 'light' : 'dark'
+    );
+  }, []);
+
+  const setTheme = useCallback((next: Theme) => {
+    const root = document.documentElement;
+    root.classList.remove('dark', 'light');
+    root.classList.add(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* storage unavailable */
     }
-    return 'dark';
-  };
-
-  const [theme, setTheme] = useState<Theme>(getInitialTheme());
-
-  // Sync html class immediately
-  if (typeof window !== 'undefined') {
-    document.documentElement.classList.remove('dark', 'light');
-    document.documentElement.classList.add(theme);
-  }
+    setThemeState(next);
+  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>

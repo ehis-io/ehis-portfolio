@@ -1,94 +1,99 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import styles from './nav.module.css';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faBars,
-  faTimes,
-  faSun,
-  faMoon,
-} from '@fortawesome/free-solid-svg-icons';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-
+import { usePathname } from 'next/navigation';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars, faXmark, faSun, faMoon } from '@fortawesome/free-solid-svg-icons';
+import styles from './nav.module.css';
 import { useTheme } from '../../hooks/theme-context';
 import Logo from './Logo';
 import { RESUME_LINK } from '../../config/constants';
 
+const LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const normalize = (p: string) => (p.length > 1 ? p.replace(/\/$/, '') : p);
+
 export default function Navbar() {
   const { theme } = useTheme();
-
+  const pathname = normalize(usePathname() || '/');
   const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
-    // optional: also check whenever the page gains focus
-    // window.addEventListener('focus', checkTheme);
-
-    // return () => window.removeEventListener('focus', checkTheme);
-  }, []);
-
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  const closeMenu = () => setIsOpen(false);
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => setIsOpen(false), [pathname]);
 
   return (
-    <main className={styles.main}>
-      <Logo />
+    <header className={styles.header}>
+      <div className={styles.inner}>
+        <Logo />
 
-      <nav
-        className={`${styles.navbar} ${isOpen ? styles.open : styles.close}`}
-      >
-        <ul className={styles.links}>
-          <li>
-            <Link href="/" onClick={closeMenu} className={styles.linkItem}>
-              Home
-            </Link>
-          </li>
-
-          <li>
-            <Link href="/about" onClick={closeMenu} className={styles.linkItem}>
-              About
-            </Link>
-          </li>
-
-          <li>
-            <Link
-              href="/projects"
-              onClick={closeMenu}
-              className={styles.linkItem}
-            >
-              Projects
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/contact"
-              onClick={closeMenu}
-              className={styles.linkItem}
-            >
-              Contact
-            </Link>
-          </li>
-        </ul>
-      </nav>
-
-      {/* This button toggles theme & changes icon */}
-      <Link href="/light-mode" className={styles.lightMode}>
-        <FontAwesomeIcon icon={theme === 'dark' ? faSun : faMoon} />
-      </Link>
-
-      <div className={styles.right}>
-        <a
-          href={RESUME_LINK}
-          className={styles.resumeButton}
+        <nav
+          id="site-nav"
+          aria-label="Main"
+          className={`${styles.nav} ${isOpen ? styles.open : ''}`}
         >
-          <button className={styles.resumeButton}>Resume</button>
-        </a>
-      </div>
+          <ul className={styles.links}>
+            {LINKS.map(({ href, label }) => {
+              const active = pathname === href;
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className={`${styles.link} ${active ? styles.active : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <a
+            href={RESUME_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn btn-ghost ${styles.mobileResume}`}
+          >
+            Resume
+          </a>
+        </nav>
 
-      <div className={styles.hamburger} onClick={toggleMenu}>
-        <FontAwesomeIcon icon={isOpen ? faTimes : faBars} />
+        <div className={styles.actions}>
+          <Link
+            href="/light-mode"
+            className={styles.iconButton}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          >
+            <FontAwesomeIcon icon={theme === 'dark' ? faSun : faMoon} />
+          </Link>
+
+          <a
+            href={RESUME_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn btn-primary ${styles.resume}`}
+          >
+            Resume
+          </a>
+
+          <button
+            type="button"
+            className={`${styles.iconButton} ${styles.hamburger}`}
+            onClick={() => setIsOpen((o) => !o)}
+            aria-expanded={isOpen}
+            aria-controls="site-nav"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          >
+            <FontAwesomeIcon icon={isOpen ? faXmark : faBars} />
+          </button>
+        </div>
       </div>
-    </main>
+    </header>
   );
 }

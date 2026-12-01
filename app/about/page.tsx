@@ -1,98 +1,58 @@
-'use client';
-import { motion } from 'framer-motion';
 import styles from './about.module.css';
 import { RESUME_LINK } from '../config/constants';
 
 export default function About() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.6 }
-    }
-  };
-
   return (
-    <div className={styles.mainContainer}>
-      {/* Stars can be removed or kept as subtle texture over shared background */}
-      {/* <div className={styles.stars}></div> */}
+    <div className="page">
+      <div className={styles.layout}>
+        <header className={styles.intro}>
+          <h1 className="page-title">About</h1>
+          <p className={styles.note}>the short version</p>
+        </header>
 
-      <div className={styles.home}>
-        <motion.section
-          id="about"
-          className={styles.container}
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.h2 variants={itemVariants} className={styles.sectionTitle}>
-            About Me
-          </motion.h2>
+        <div className={styles.prose}>
+          <p className={styles.lead}>
+            I&rsquo;m a backend engineer. I like the unglamorous parts: the
+            ledger that has to balance, the queue that can&rsquo;t drop a
+            message, the API that has to stay up at 2am.
+          </p>
+          <p>
+            Most of my work is in Go, Python and NestJS. I&rsquo;ve built a
+            real estate auction platform with live bidding, tracking for a
+            logistics company moving thousands of shipments a month, and the
+            backend and machine learning pipeline for a health app. These days
+            I spend most of my time on stablecoin settlement: getting USDT and
+            USDC into ordinary bank accounts and making sure every transfer can
+            be reconciled afterwards.
+          </p>
+          <p>
+            I care more about things working than looking clever. Good systems
+            should be boring to operate.
+          </p>
 
-          <div className={styles.about}>
-            <motion.div variants={itemVariants} className={styles.card}>
-              <p>
-                I’m <strong>Ehis Fidelis</strong>, a software engineer
-                specializing in{' '}
-                <strong>
-                  backend systems, cloud infrastructure, and applied AI
-                </strong>
-                . I build{' '}
-                <strong>
-                  scalable APIs, microservices, and automation tools
-                </strong>{' '}
-                using <strong>NestJS, Go, and Python</strong>, with
-                experience in{' '}
-                <strong>healthtech, fintech, and blockchain</strong>.
-              </p>
-              <p>
-                I’ve developed platforms like{' '}
-                <strong>real estate auction systems</strong> and an{' '}
-                <strong>AI-powered health app</strong>, handling both
-                backend architecture and machine learning pipelines. I focus
-                on{' '}
-                <strong>
-                  reliability, performance, and clean architecture
-                </strong>
-                , creating software that scales and works seamlessly under
-                load.
-              </p>
-              <p>
-                Outside of coding, I enjoy{' '}
-                <strong>
-                  playing guitar, exploring financial markets,
-                  cybersecurity, ethical hacking, philosophy, and blockchain
-                  systems
-                </strong>
-                . I’m passionate about building tools and systems that{' '}
-                <strong>
-                  make sense, solve real problems, and just work
-                </strong>
-                .
-              </p>
-            </motion.div>
-          </div>
+          <h2 className={styles.subhead}>When I&rsquo;m not at a terminal</h2>
+          <p>
+            I play guitar (badly enough to keep practicing), watch the markets
+            more than I probably should, poke at security puzzles, and read
+            philosophy. Blockchain started as a hobby and turned into a job.
+          </p>
 
-          <motion.div variants={itemVariants} className={styles.buttonGroup}>
-            <a
-              href={RESUME_LINK}
-              className={styles.resumeButton}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Resume →
+          <h2 className={styles.subhead}>Tools I reach for</h2>
+          <p className={styles.tools}>
+            Go, Python, TypeScript and NestJS on the backend. PostgreSQL and
+            Redis for data. WebSockets when things need to be live. Solidity
+            when it has to be on-chain, and Flutter or React when I need a
+            front end.
+          </p>
+
+          <p className={styles.resume}>
+            Want the formal version?{' '}
+            <a href={RESUME_LINK} target="_blank" rel="noopener noreferrer">
+              Read my resume
             </a>
-          </motion.div>
-        </motion.section>
+            .
+          </p>
+        </div>
       </div>
     </div>
   );

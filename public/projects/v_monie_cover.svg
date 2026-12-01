@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#6fc3d6" stroke-opacity=".07" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0f1b27"/>
+  <rect width="1600" height="900" fill="url(#g)"/>
+
+  <!-- back card -->
+  <rect x="610" y="140" width="460" height="290" rx="26" fill="#152433" stroke="#6fc3d6" stroke-opacity=".5" stroke-width="4" transform="rotate(-8 840 285)"/>
+
+  <!-- front card -->
+  <g transform="translate(560 190)">
+    <rect width="480" height="300" rx="26" fill="#1b2d3f" stroke="#6fc3d6" stroke-width="5"/>
+    <rect x="44" y="60" width="74" height="56" rx="10" fill="none" stroke="#f0b44c" stroke-width="5"/>
+    <path d="M44 88h74M81 60v56" stroke="#f0b44c" stroke-width="3"/>
+    <!-- V mark -->
+    <path d="M370 58l32 70 32-70" fill="none" stroke="#f0b44c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#8da2b4" fill-opacity=".7">
+      <circle cx="56" cy="200" r="7"/><circle cx="78" cy="200" r="7"/><circle cx="100" cy="200" r="7"/><circle cx="122" cy="200" r="7"/>
+      <circle cx="166" cy="200" r="7"/><circle cx="188" cy="200" r="7"/><circle cx="210" cy="200" r="7"/><circle cx="232" cy="200" r="7"/>
+    </g>
+    <text x="276" y="212" font-family="IBM Plex Mono, Menlo, monospace" font-size="36" fill="#e6edf2">2048</text>
+    <path d="M44 254h150" stroke="#8da2b4" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <text x="800" y="720" text-anchor="middle" font-family="IBM Plex Sans Condensed, Arial Narrow, Arial, sans-serif" font-size="120" font-weight="700" fill="#e6edf2" letter-spacing="-2">V Monie</text>
+</svg>
